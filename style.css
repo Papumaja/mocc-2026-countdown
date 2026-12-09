@@ -74,7 +74,13 @@ body {
     left:59.5%;
     z-index:0;
 }
-
+.slotmachine-pull-frame {
+    position:absolute;
+    opacity: 0.0;
+}
+#slotmachine-pull-f0 {
+    opacity: 1.0;
+}
 
 #centerer {
     display: flex;
