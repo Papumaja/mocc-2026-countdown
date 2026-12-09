@@ -1,0 +1,148 @@
+body {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000;
+    text-size-adjust: none;
+    color:#fff;
+}
+
+#background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.5;
+    background-color: #0000ff;
+    background-image: linear-gradient(45deg, #000087, #0000ff, #2c2cff, #00f);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-position-y: bottom;
+    background-size: contain;
+}
+
+#slotmachine-top, #slotmachine-bottom, #slotmachine-pull {
+    position: relative;
+    height: 50%;
+    text-align: center;
+    img {
+        height:100%;
+        width:auto;
+    }
+}
+#slotmachine-bottom {
+    top: -20%;
+}
+
+.slotmachine-slot {
+    position:absolute;
+    background-color: #ab0;
+    width:5%;
+    height:28%;
+    top:23%;
+    z-index:-2;
+    overflow: hidden;
+}
+.slotmachine-icon {
+    position:absolute;
+    left:0;
+    width: 100%;
+}
+
+#slot-0 {
+    left:41%
+}
+
+#slot-1 {
+    left:47.5%;
+}
+
+#slot-2 {
+    left: 54%
+}
+
+#slotmachine-pull {
+    position: absolute;
+    height:100%;
+    top:0;
+    left:59.5%;
+    z-index:0;
+}
+
+
+#centerer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-width: 100vw;
+}
+
+
+.container
+{
+    visibility: visible;
+    position: absolute;
+    height: 100vh;
+    aspect-ratio: 16 / 9;
+    margin:auto;
+    overflow: hidden;
+
+    top: 50%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+}
+@media (max-aspect-ratio: 16/9) {
+    .container {
+        height: auto;
+        width: 100vw;
+    }
+}
+@media (min-aspect-ratio: 16/9) {
+    .container {
+        height: 100vh;
+        width: auto;
+    }
+}
+#container_ {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    margin:auto;
+    overflow: hidden;
+}
+
+#counter_cont
+{
+    position: relative;
+    width: 30%;
+    height:20%;
+    margin: auto;
+    padding: 0;
+    text-align: center;
+    top: -15%;
+    background-color: #999;
+    z-index: 10;
+}
+
+
+#clickme
+{
+    position: absolute;
+    top: 0;
+    padding-top:10%;
+    width: 100%;
+    height: 100%;
+    margin:auto;
+    color:#FFF;
+    font-size: 10vh;
+    font-family: 'Web IBM VGA 8x14', Courier, monospace;
+    text-align: center;
+}

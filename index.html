@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8"></meta>
+    <title>UV Möccembly '26-'25 Countdown</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="main.js"></script>
+</head>
+<body onload="main()">
+    <audio id="music" loop>
+        <source src="audio/music.mp3" type="audio/mpeg">
+    </audio>
+        <div class="container">
+            <div id="background"></div>
+            <div id="BGEFFECTS"></div>
+        </div>
+        <div class="container">
+                <div id="slotmachine-top">
+                    <img src="img/slotmachine-top.png">
+                    <div id="slotmachine-pull" onclick="slotsRunning=!slotsRunning;">
+                        <img src="img/slotmachine-pull-f0.png">
+                    </div>
+                    <div class="slotmachine-slot" id="slot-0">1</div>
+                    <div class="slotmachine-slot" id="slot-1">2</div>
+                    <div class="slotmachine-slot" id="slot-2">3</div>
+                </div>
+                <div id="counter_cont">
+                    <div id="counter_label">Möccembly</div>
+                    <div id="counter"></div>
+                </div>
+                <div id="slotmachine-bottom"><img src="img/slotmachine-bottom.png"></div>
+        </div>
+    <div id="clickme">
+        Click Me
+    </div>
+</body>
+</html>
