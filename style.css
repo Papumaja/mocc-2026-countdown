@@ -27,7 +27,7 @@ body {
     background-size: contain;
 }
 
-#slotmachine-top, #slotmachine-bottom, #slotmachine-pull {
+#slotmachine-top, #slotmachine-bottom, #slotmachine-bottom-front, #slotmachine-pull {
     position: relative;
     height: 50%;
     text-align: center;
@@ -39,10 +39,14 @@ body {
 #slotmachine-bottom {
     top: -20%;
 }
+#slotmachine-bottom-front {
+    position: relative;
+    top: -70%;
+}
 
 .slotmachine-slot {
     position:absolute;
-    background-color: #ab0;
+    background-color: #ddd;
     width:5%;
     height:28%;
     top:23%;
@@ -80,6 +84,22 @@ body {
 }
 #slotmachine-pull-f0 {
     opacity: 1.0;
+}
+
+#payouteffect-container {
+    position: relative;
+    top: -85%;
+    width: 22%;
+    height: 42%;
+    margin: auto;
+    overflow: hidden;
+}
+.payout-effect-coin {
+    position: absolute;
+    width: 10% !important;
+    height: auto !important;
+    animation: "coin-fall-effect" 0.4s ease-in;
+    animation-iteration-count: 10;
 }
 
 #centerer {

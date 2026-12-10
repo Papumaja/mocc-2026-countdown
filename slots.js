@@ -7,6 +7,8 @@ var slotsRunning= [];
 var slotElements;
 var slotSymbolPrototypes;
 var slotSymbols = [];
+var payoutCoinEffectContainerElement;
+var coinEffectPrototype;
 var pullAnimationFrames;
 const slotSymbolSrcs = [
     "img/slotmachine-icon-0.png",
@@ -26,6 +28,9 @@ function createIconElement(h)
 function initSlots()
 { 
     pullAnimationFrames = document.getElementsByClassName("slotmachine-pull-frame");
+    payoutCoinEffectContainerElement = document.getElementById("payouteffect-container");
+
+    // Create slot symbol prototypes
     slotSymbolPrototypes = slotSymbolSrcs.map((s, i) => {
         let elem = document.createElement('img');
         elem.src = s;
@@ -33,6 +38,11 @@ function initSlots()
         elem.setAttribute("value", i);
         return elem;
     });
+
+    // Create coin protoype
+    coinEffectPrototype = document.createElement('img');
+    coinEffectPrototype.src = "img/coin.png";
+    coinEffectPrototype.classList.add("payout-effect-coin"); // CSS animations attach to this
 
     slotElements = document.getElementsByClassName("slotmachine-slot")
     for (let i = 0; i < slotElements.length; ++i)
@@ -108,7 +118,21 @@ function pullHandleAnimation()
     }
 
     playFrame(0, 1);
+}
 
+function payoutAnimation()
+{
+    // Spawn bunch of coins
+    for (let i = 0; i < 10; ++i)
+    {
+        let x = 10 + Math.random()*70;
+        let new_coin = coinEffectPrototype.cloneNode();
+        new_coin.style.left = "" + x + "%";
+        new_coin.style.animationDelay = "" + Math.random()*3000 + "ms";
+        new_coin.style.rotate = "" + Math.random()*360 + "deg";
+        payoutCoinEffectContainerElement.appendChild(new_coin);
+        window.setTimeout(o => {new_coin.remove()}, 10000);
+    }
 }
 
 function stopSlot(i)
@@ -120,6 +144,13 @@ function stopSlot(i)
         for (let i = 0; i < pullAnimationFrames.length; ++i)
         {
             pullAnimationFrames[i].style.animationPlayState = "paused";
+        }
+        // Check if all symbols are same
+        if (slotSymbols.every(v => {
+            return v[1].getAttribute("value") == slotSymbols[0][1].getAttribute("value")
+        }))
+        {
+            payoutAnimation();
         }
     }
 }
