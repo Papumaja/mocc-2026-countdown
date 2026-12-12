@@ -57,5 +57,6 @@ function main()
     counterElement = document.getElementById("counter");
     textElement = document.getElementById("filler_text");
     initSlots();
+    initCards();
     tick();
 }

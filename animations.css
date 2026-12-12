@@ -2,3 +2,23 @@
     0%      {top:0%;}
     100%    {top:100%;}
 }
+
+@keyframes card-spin-effect {
+    0%   {transform: rotateY(0deg);}
+    25%  {transform: rotateY(90deg);} 
+    75%  {transform: rotateY(270deg);} 
+    100% {transform: rotateY(360deg);}
+}
+@keyframes card-spin-effect-frontside {
+    0%   {visibility: visible;}
+    25%  {visibility: hidden;}
+    75%  {visibility: hidden;}
+    100% {visibility: visible;}
+}
+@keyframes card-fall-effect {
+    100% {top: 105%}
+}
+@keyframes card-turn-effect {
+    0%   {transform: rotateZ(0deg);}
+    100% {transform: rotateZ(360deg);}
+}
