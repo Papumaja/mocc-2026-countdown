@@ -1,5 +1,5 @@
 CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÄÖÅäöå"
-TARGET_TIME = new Date(2025, 11, 28, 16, 0, 0).getTime();
+TARGET_TIME = new Date(2026, 11, 28, 16, 0, 0).getTime();
 TEXT_FUN_WIDTH = 4;
 
 // Globals
@@ -37,7 +37,7 @@ function counterfun()
     }
     if (t[4].length == 2) t[4] = "0"+t[4];
 
-    counterElement.innerHTML = t[0] + ":" + t[1] + ":" + t[2] + ":" + t[3] + ":" + t[4];
+    counterElement.innerHTML = t[0] + ":" + t[1] + ":" + t[2] + ":" + t[3];
 
     return totalseconds
 }

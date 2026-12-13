@@ -16,6 +16,25 @@ const slotSymbolSrcs = [
     "img/slotmachine-icon-2.png",
 ]
 
+const MONEY_DIGITS = 19;
+// Gameplay variables
+var gameState = {
+    money: 100
+};
+
+function updateMoney(amount)
+{
+    gameState.money += amount;
+    let moneyStr = "" + gameState.money;
+    let moneyFill = "";
+    while (moneyStr.length + moneyFill.length < MONEY_DIGITS)
+        moneyFill += "0";
+    let moneySpan = document.getElementById("money");
+    let moneyFillSpan = document.getElementById("money-fill");
+    moneySpan.textContent = moneyStr;
+    moneyFillSpan.textContent = moneyFill;
+}
+
 function createIconElement(h)
 {
     let icon = slotSymbolPrototypes[Math.floor(Math.random()*slotSymbolPrototypes.length)].cloneNode();
@@ -60,6 +79,8 @@ function initSlots()
         // Initialize each slot's running flag
         slotsRunning.push(false);
     }
+
+    updateMoney(0);
 }
 
 function slotfun()

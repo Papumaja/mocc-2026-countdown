@@ -1,3 +1,10 @@
+@font-face {
+    font-family: 'Flappen';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/flappen.ttf') format('truetype');
+}
+
 body {
     top: 0;
     left: 0;
@@ -173,15 +180,46 @@ body {
 
 #counter_cont
 {
+    container-type: size;
     position: relative;
     width: 30%;
     height:20%;
     margin: auto;
-    padding: 0;
-    text-align: center;
+    text-align: right;
     top: -15%;
     background-color: #999;
+    border-top: #eee 4px solid;
+    border-left: #ddd 4px solid;
+    border-bottom: #333 4px solid;
+    border-right: #444 4px solid;
+    box-shadow: #000 0px 0px 0px 4px;
     z-index: 10;
+    span {
+        vertical-align: middle;
+    }
+    #money-unit {
+        background-color: #000;
+        font-family: 'Debonair';
+        font-size: 8cqw;
+        padding-left: 1%;
+        color: #fc6
+    }
+}
+#money-line, #counter-line {
+    background-color: #000;
+    font-family: 'Flappen', monospace;
+    font-size: 12cqw;
+    letter-spacing: 3px;
+    border: 0.3vw #000 solid;
+}
+#counter-text-container {
+    margin-right:1vw;
+}
+#money-text-container {
+    margin-right:1vw;
+}
+#money {
+    background-color: #282 !important;
 }
 
 
