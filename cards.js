@@ -13,7 +13,11 @@ function initCards() {
     cardBackPrototype.src = 'img/card-back.png';
     cardBackPrototype.classList.add("effect-card-back");
     cardFrontSrcs = [
-        'img/card-heart-jack.png'
+        'img/card-spade-ace.png',
+        'img/card-heart-jack.png',
+        'img/card-club-6.png',
+        'img/card-joker.png',
+        'img/card-diamond-7.png'
     ];
     cardFrontPrototypes = cardFrontSrcs.map(src => {
         let elem = document.createElement('img');
@@ -36,9 +40,9 @@ function initCards() {
     }
 
     // Playing cards
-    for (let i = 0; i < 10; ++i)
+    for (let i = 0; i < cardFrontPrototypes.length * 3; ++i)
     {
-        let front = cardFrontPrototypes[Math.floor(Math.random()*cardFrontPrototypes.length)];
+        let front = cardFrontPrototypes[i % cardFrontPrototypes.length];
         let back = cardBackPrototype;
         spawnCard(front, back, 10);
     }
