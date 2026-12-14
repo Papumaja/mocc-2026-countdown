@@ -18,9 +18,12 @@ const slotSymbolSrcs = [
 ]
 
 const MONEY_DIGITS = 19;
+const BET_DIGITS = 6;
 // Gameplay variables
 var gameState = {
-    money: 100
+    money: 100,
+    bet: 10,
+    committedBet: 0
 };
 
 // Hacky function just to replay a css animation on trigger
@@ -50,7 +53,8 @@ function replayAnimatedElement(element, animationName=null, duration=null)
     reset();
 }
 
-function updateMoney(amount)
+
+function addMoney(amount)
 {
     gameState.money += amount;
     let moneyStr = "" + gameState.money;
@@ -61,6 +65,26 @@ function updateMoney(amount)
     let moneyFillSpan = document.getElementById("money-fill");
     moneySpan.textContent = moneyStr;
     moneyFillSpan.textContent = moneyFill;
+}
+
+function addBet(amount)
+{
+    function scaleBet(base, currentBet)
+    {
+        let c = Math.floor(currentBet / 20) + 1;
+        return base * c;
+    }
+    gameState.bet += scaleBet(amount, gameState.bet);
+    if (gameState.bet < 0)
+        gameState.bet = 0;
+    let betStr = "" + gameState.bet;
+    let betFill = "";
+    while (betStr.length + betFill.length < BET_DIGITS)
+        betFill += "0";
+    let betSpan = document.getElementById("bet");
+    let betFillSpan = document.getElementById("bet-fill");
+    betSpan.textContent = betStr;
+    betFillSpan.textContent = betFill;
 }
 
 function createIconElement(h)
@@ -109,7 +133,8 @@ function initSlots()
         slotsRunning.push(false);
     }
 
-    updateMoney(0);
+    addMoney(0);
+    addBet(0);
 }
 
 function slotfun()
@@ -187,6 +212,12 @@ function payoutAnimation()
     replayAnimatedElement(topLightsElement, 'flicker', '2s');
 }
 
+function handleWin()
+{
+    addMoney(gameState.committedBet * 5);
+    payoutAnimation();
+}
+
 function stopSlot(i)
 {
     slotsRunning[i] = false;
@@ -197,12 +228,13 @@ function stopSlot(i)
         {
             pullAnimationFrames[i].style.animationPlayState = "paused";
         }
+
         // Check if all symbols are same
         if (slotSymbols.every(v => {
             return v[1].getAttribute("value") == slotSymbols[0][1].getAttribute("value")
         }))
         {
-            payoutAnimation();
+            handleWin()
         }
     }
 }
@@ -210,9 +242,17 @@ function stopSlot(i)
 // Callback for pulling the handle
 function handlePull()
 {
-    if (pullState == PullState.STOPPED)
+    if (pullState != PullState.STOPPED)
+        return;
+
+    if (gameState.money >= gameState.bet)
     {
         pullState = PullState.RUNNING
+        // Transaction
+        gameState.committedBet = gameState.bet;
+        addMoney(-gameState.committedBet);
+
+        // Animations
         pullHandleAnimation();
         replayAnimatedElement(topLightsElement, 'flash', '0.5s');
 

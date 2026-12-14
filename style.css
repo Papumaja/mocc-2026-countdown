@@ -99,56 +99,6 @@ body {
     overflow: hidden;
 }
 
-#counter_cont
-{
-    container-type: size;
-    position: relative;
-    width: 30%;
-    height:20%;
-    margin: auto;
-    text-align: right;
-    top: -15%;
-    background-color: #999;
-    border-top: #eee 4px solid;
-    border-left: #ddd 4px solid;
-    border-bottom: #333 4px solid;
-    border-right: #444 4px solid;
-    box-shadow: #000 0px 0px 0px 4px;
-    z-index: 10;
-    span {
-        vertical-align: middle;
-    }
-    #money-unit {
-        background-color: #000;
-        font-family: 'Monoton';
-        font-size: 5cqw;
-        padding-left: 1%;
-        color: #fc6
-    }
-}
-#money-line, #counter-line {
-    background-color: #000;
-    font-family: 'Flappen', monospace;
-    font-size: 12cqw;
-    letter-spacing: 3px;
-    border: 0.3vw #000 solid;
-}
-#counter-text-container {
-    margin-right:1vw;
-}
-#money-text-container {
-    margin-right:1vw;
-}
-#money {
-    background-color: #282 !important;
-}
-#counter-title {
-    font-family: 'Monoton';
-    font-size: 5cqw;
-    color: #333;
-    padding-right: 1cqw;
-}
-
 
 #clickme
 {

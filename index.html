@@ -40,11 +40,19 @@
                 </div>
                 <div id="counter_cont">
                     <div id="money-text-container">
-                        <span id="money-line"><span id="money-fill"></span><span id="money">1000</span><span id="money-unit">€</span></span>
+                        <span class="dial-line"><span id="money-fill"></span><span id="money">1000</span><span id="money-unit">€</span></span>
+                    </div>
+                    <div id="bet-text-container">
+                        <span id="bet-title">Your bet:</span>
+                        <span class="dial-line"><span id="bet-fill">00</span><span id="bet">10</span></span>
+                        <table id="bet-button-container"><tbody>
+                            <tr><td><button class="bet-button" id="bet-plus" onclick="addBet(5);">+</button></td></tr>
+                            <tr><td><button class="bet-button" id="bet-minus" onclick="addBet(-5);">-</button></td></tr>
+                        </tbody></table>
                     </div>
                     <div id="counter-text-container">
                         <span id="counter-title">Time to cashout:</span>
-                        <span id="counter-line"><span id="counter"></span></span>
+                        <span class="dial-line"><span id="counter"></span></span>
                     </div>
                 </div>
                 <div id="slotmachine-bottom">
