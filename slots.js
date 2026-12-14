@@ -10,6 +10,7 @@ var slotSymbols = [];
 var payoutCoinEffectContainerElement;
 var coinEffectPrototype;
 var pullAnimationFrames;
+var topLightsElement;
 const slotSymbolSrcs = [
     "img/slotmachine-icon-0.png",
     "img/slotmachine-icon-1.png",
@@ -21,6 +22,33 @@ const MONEY_DIGITS = 19;
 var gameState = {
     money: 100
 };
+
+// Hacky function just to replay a css animation on trigger
+function replayAnimatedElement(element, animationName=null, duration=null)
+{
+    let previous = element.style.animationName;
+    function reset() {
+        element.getAnimations().forEach(a => {
+            if (a.effect instanceof KeyframeEffect) {
+                a.cancel();
+                a.play();
+            }
+        });
+    }
+    element.style.animationName = "";
+    reset();
+
+    if (animationName) {
+        element.style.animationName = animationName;
+    } else {
+        element.style.animationName = previous;
+    }
+    if (duration) {
+        element.style.animationDuration = duration;
+    }
+    element.style.animationPlayState = 'running';
+    reset();
+}
 
 function updateMoney(amount)
 {
@@ -48,6 +76,7 @@ function initSlots()
 { 
     pullAnimationFrames = document.getElementsByClassName("slotmachine-pull-frame");
     payoutCoinEffectContainerElement = document.getElementById("payouteffect-container");
+    topLightsElement = document.getElementById("slotmachine-top-lights");
 
     // Create slot symbol prototypes
     slotSymbolPrototypes = slotSymbolSrcs.map((s, i) => {
@@ -154,6 +183,8 @@ function payoutAnimation()
         payoutCoinEffectContainerElement.appendChild(new_coin);
         window.setTimeout(o => {new_coin.remove()}, 10000);
     }
+    // Flicker the lights
+    replayAnimatedElement(topLightsElement, 'flicker', '2s');
 }
 
 function stopSlot(i)
@@ -183,6 +214,7 @@ function handlePull()
     {
         pullState = PullState.RUNNING
         pullHandleAnimation();
+        replayAnimatedElement(topLightsElement, 'flash', '0.5s');
 
         // Start all slots and stop them at some random time later
         slotsRunning = slotsRunning.map((v, i) => {

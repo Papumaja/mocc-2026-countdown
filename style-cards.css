@@ -1,0 +1,25 @@
+.effect-card-fall {
+    position:absolute;
+    top:5%;
+    left:5%;
+    width: 10%;
+    animation: "card-fall-effect" 10s linear infinite;
+}
+.effect-card-turn {
+    animation: "card-turn-effect" 4s linear infinite;
+}
+.effect-card {
+    container-name: effect-card;
+    animation: "card-spin-effect" 2s linear infinite;
+    animation-play-state: running;
+    img {
+        width: 100%;
+    }
+    .effect-card-front {
+        position: absolute;
+        left:0;
+        top:0;
+        visibility: hidden;
+        animation: "card-spin-effect-frontside" 2s linear infinite;
+    }
+}
