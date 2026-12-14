@@ -4,6 +4,12 @@
     font-weight: 400;
     src: url('fonts/flappen.ttf') format('truetype');
 }
+@font-face {
+    font-family: 'Monoton';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/Monoton-Regular.ttf') format('truetype');
+}
 
 body {
     top: 0;
@@ -32,6 +38,23 @@ body {
     background-position: center;
     background-position-y: bottom;
     background-size: contain;
+}
+
+#main-title-container {
+    text-align: center;
+    width:35%;
+    margin:auto;
+    background-color: #000d;
+    box-shadow: 0px 0px 32px 10px #000a;
+    border-radius: 50px;
+    margin-top: 1%;
+    margin-bottom: 1%;
+}
+#main-title, #main-title-shadow{
+    font-family: 'Monoton';
+    font-size: 3cqw;
+    margin:0;
+    animation: "title-lights" 3s linear infinite;
 }
 
 .effect-card-fall {
@@ -199,8 +222,8 @@ body {
     }
     #money-unit {
         background-color: #000;
-        font-family: 'Debonair';
-        font-size: 8cqw;
+        font-family: 'Monoton';
+        font-size: 5cqw;
         padding-left: 1%;
         color: #fc6
     }
@@ -220,6 +243,12 @@ body {
 }
 #money {
     background-color: #282 !important;
+}
+#counter-title {
+    font-family: 'Monoton';
+    font-size: 5cqw;
+    color: #333;
+    padding-right: 1cqw;
 }
 
 
