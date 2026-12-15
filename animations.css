@@ -104,3 +104,8 @@
     0%   {left: -35%}
     100% {left: 110%};
 }
+
+@keyframes seesaw {
+    0%   {transform: rotateZ(-5deg)};
+    100%   {transform: rotateZ(5deg)};
+}

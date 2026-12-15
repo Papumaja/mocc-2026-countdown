@@ -49,11 +49,14 @@ function tick()
     window.requestAnimationFrame(tick);
 }
 
+function onClickStart() {
+    document.getElementById("clickme").remove();
+    document.getElementById("music").play();
+}
+
 function main()
 {
-    document.getElementById("clickme").remove();
     //document.getElementById("container").style.visibility = "visible";
-    document.getElementById("music").play();
     counterElement = document.getElementById("counter");
     textElement = document.getElementById("filler_text");
     initSlots();

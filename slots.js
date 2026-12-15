@@ -8,6 +8,7 @@ var slotElements;
 var slotSymbolPrototypes;
 var slotSymbols = [];
 var payoutCoinEffectContainerElement;
+var slotmachineTipElement;
 var coinEffectPrototype;
 var pullAnimationFrames;
 var topLightsElement;
@@ -156,6 +157,8 @@ function initSlots()
         slotsRunning.push(false);
     }
 
+    slotmachineTipElement = document.getElementById("slotmachine-tip")
+
     addMoney(0);
     addBet(0);
     initSfx();
@@ -278,6 +281,8 @@ function stopSlot(i)
 // Callback for pulling the handle
 function handlePull()
 {
+    slotmachineTipElement.style.visibility = 'hidden';
+
     if (pullState != PullState.STOPPED)
         return;
 

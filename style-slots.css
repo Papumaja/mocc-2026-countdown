@@ -161,6 +161,10 @@
 #slotmachine-pull-f0 {
     opacity: 1.0;
 }
+#slotmachine-tip {
+    position:absolute;
+    animation: "seesaw" 0.5s linear infinite alternate;
+}
 
 #payouteffect-container {
     position: relative;
