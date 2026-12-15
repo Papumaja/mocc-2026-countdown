@@ -99,3 +99,8 @@
     0%   {transform: rotateZ(0deg);}
     100% {transform: rotateZ(360deg);}
 }
+
+@keyframes billboard-slide {
+    0%   {left: -35%}
+    100% {left: 110%};
+}

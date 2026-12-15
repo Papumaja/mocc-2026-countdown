@@ -58,5 +58,6 @@ function main()
     textElement = document.getElementById("filler_text");
     initSlots();
     initCards();
+    initBillboards();
     tick();
 }
