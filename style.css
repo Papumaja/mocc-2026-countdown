@@ -10,6 +10,12 @@
     font-weight: 400;
     src: url('fonts/Monoton-Regular.ttf') format('truetype');
 }
+@font-face {
+    font-family: 'VastShadow';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/VastShadow-Regular.ttf') format('truetype');
+}
 
 body {
     top: 0;
@@ -41,19 +47,27 @@ body {
 }
 
 #main-title-container {
+    container-type: size;
     text-align: center;
-    width:35%;
+    width:40%;
+    height:8%;
     margin:auto;
     background-color: #000d;
     box-shadow: 0px 0px 32px 10px #000a;
     border-radius: 50px;
     margin-top: 1%;
     margin-bottom: 1%;
+    white-space:nowrap;
 }
 #main-title, #main-title-shadow{
+    text-align: center;
+    display: inline;
     font-family: 'Monoton';
-    font-size: 3cqw;
+    font-size: 9.5cqw;
     margin:0;
+    margin-left: -100%;
+    margin-right: -100%;
+    line-height: 120%;
     animation: "title-lights" 3s linear infinite;
 }
 

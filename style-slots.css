@@ -30,7 +30,7 @@
     font-family: 'Flappen', monospace;
     font-size: 12cqw;
     letter-spacing: 3px;
-    border: 0.3vw #000 solid;
+    border: 1cqw #000 solid;
 }
 #counter-text-container, #money-text-container, #bet-text-container {
     margin-right:1%;
@@ -43,22 +43,25 @@
     height: 100%;
     width: 5%;
     tbody {
-        display: table;
+        display: block;
         width:100%;
         height:100%;
     }
     tr {
+        display: block;
+        overflow: hidden;
         height: 50%;
         padding: 0;
         margin: 0;
         border: 0;
         width: 100%;
         td {
+            display: block;
             padding: 0;
             margin: 0;
             border: 0;
-            vertical-align: top;
             width: 100%;
+            height: 100%;
         }
     }
 }
@@ -66,9 +69,17 @@
     display: block;
     height: 100%;
     width: 100%;
-    font-size: 3.5cqw;
-    font-family: 'Courier New', Courier, monospace;
+    font-size: 6cqw;
+    overflow: hidden;
+    font-family: 'VastShadow';
     padding:0;
+    border-radius: 0;
+    border-top: #facd8a 1px solid;
+    border-left: #facd8a 1px solid;
+    border-bottom: #383226 1px solid;
+    border-right: #383226 1px solid;
+    background-color: #e0a54d;
+    line-height: 50%;
 }
 #money {
     background-color: #282 !important;
