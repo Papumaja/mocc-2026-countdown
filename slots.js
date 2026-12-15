@@ -26,6 +26,29 @@ var gameState = {
     committedBet: 0
 };
 
+// Audio players
+var sfxData = {
+    pullSfx: document.createElement('audio'),
+    spinSfx: document.createElement('audio'),
+    clickSfx: document.createElement('audio'),
+    payoutSfx: document.createElement('audio')
+}
+
+function initSfx() {
+    sfxData.pullSfx.src = "sfx/lever.ogg";
+    sfxData.spinSfx.src = "sfx/spin.ogg";
+    sfxData.clickSfx.src = "sfx/click.ogg";
+    sfxData.payoutSfx.src = "sfx/payout.ogg";
+    Object.keys(sfxData).forEach(e => {
+        sfxData[e].controls = false;
+        sfxData[e].autoplay = false;
+        sfxData[e].loop = false;
+        sfxData[e].load();
+        document.body.appendChild(sfxData[e]);
+    })
+    sfxData.spinSfx.loop = true;
+}
+
 // Hacky function just to replay a css animation on trigger
 function replayAnimatedElement(element, animationName=null, duration=null)
 {
@@ -135,6 +158,7 @@ function initSlots()
 
     addMoney(0);
     addBet(0);
+    initSfx();
 }
 
 function slotfun()
@@ -206,7 +230,7 @@ function payoutAnimation()
         new_coin.style.animationDelay = "" + Math.random()*3000 + "ms";
         new_coin.style.rotate = "" + Math.random()*360 + "deg";
         payoutCoinEffectContainerElement.appendChild(new_coin);
-        window.setTimeout(o => {new_coin.remove()}, 10000);
+        window.setTimeout(o => {new_coin.remove()}, 4000);
     }
     // Flicker the lights
     replayAnimatedElement(topLightsElement, 'flicker', '2s');
@@ -235,7 +259,19 @@ function stopSlot(i)
         }))
         {
             handleWin()
+            // SFX
+            sfxData.payoutSfx.play();
         }
+        // SFX
+        sfxData.spinSfx.pause();
+    }
+
+    // SFX
+    if (sfxData.clickSfx.currentTime > 0 && !sfxData.clickSfx.ended)
+    {
+        sfxData.clickSfx.currentTime = 0;
+    } else {
+        sfxData.clickSfx.play();
     }
 }
 
@@ -256,9 +292,13 @@ function handlePull()
         pullHandleAnimation();
         replayAnimatedElement(topLightsElement, 'flash', '0.5s');
 
+        // SFX
+        sfxData.pullSfx.play();
+        window.setTimeout(()=>{sfxData.spinSfx.play();}, 200);
+
         // Start all slots and stop them at some random time later
         slotsRunning = slotsRunning.map((v, i) => {
-            window.setTimeout(o => {stopSlot(i)}, (Math.random()*2.0 + 1.0)*1000);
+            window.setTimeout(o => {stopSlot(i)}, (Math.random()*2.0 + 2.0)*1000);
             return true;
         })
     }
