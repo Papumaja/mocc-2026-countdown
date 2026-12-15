@@ -3,15 +3,21 @@ var bgEffectsParent;
 var cardFrontPrototypes = [];
 var cardBackPrototype;
 
-var cashFrontPrototype;
-var cashBackPrototype;
+var cashFrontPrototypes = [];
+var cashBackPrototypes = [];
+
+function cardProtoFromImgSrc(src, cls)
+{
+    let elem = document.createElement('img');
+    elem.src = src;
+    elem.classList.add(cls);
+    return elem;
+}
 
 function initCards() {
     bgEffectsParent = document.getElementById('BGEFFECTS');
 
-    cardBackPrototype = document.createElement('img');
-    cardBackPrototype.src = 'img/card-back.png';
-    cardBackPrototype.classList.add("effect-card-back");
+    cardBackPrototype = cardProtoFromImgSrc('img/card-back.png', 'effect-card-back');
     cardFrontSrcs = [
         'img/card-spade-ace.png',
         'img/card-heart-jack.png',
@@ -20,23 +26,31 @@ function initCards() {
         'img/card-diamond-7.png'
     ];
     cardFrontPrototypes = cardFrontSrcs.map(src => {
-        let elem = document.createElement('img');
-        elem.src = src;
-        elem.classList.add("effect-card-front");
-        return elem;
+        return cardProtoFromImgSrc(src, 'effect-card-front');
     });
 
-    cashBackPrototype = cardBackPrototype.cloneNode();
-    cashBackPrototype.src = 'img/cash-back.png';
-    cashFrontPrototype = cardFrontPrototypes[0].cloneNode();
-    cashFrontPrototype.src = 'img/cash-front.png';
+    cashBackSrcs = [
+        'img/markka-back-50.png',
+        'img/markka-back-100.png',
+    ]
+    cashFrontSrcs = [
+        'img/markka-front-50.png',
+        'img/markka-front-100.png',
+    ]
+    cashBackPrototypes = cashBackSrcs.map(src => {
+        return cardProtoFromImgSrc(src, 'effect-card-back')
+    })
+    cashFrontPrototypes = cashFrontSrcs.map(src => {
+        return cardProtoFromImgSrc(src, 'effect-card-front')
+    })
 
     // Cash
     for (let i = 0; i < 10; ++i)
     {
-        let front = cashFrontPrototype;
-        let back = cashBackPrototype;
-        spawnCard(front, back, 5);
+        let j = i % cashFrontPrototypes.length;
+        let front = cashFrontPrototypes[j];
+        let back = cashBackPrototypes[j];
+        spawnCard(front, back, 10);
     }
 
     // Playing cards
