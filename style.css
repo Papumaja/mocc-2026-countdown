@@ -75,6 +75,17 @@ body {
     background-position: center;
     background-position-y: bottom;
     background-size: contain;
+    text-align: end;
+    span {
+        position:absolute;
+        bottom:0;
+        left:0;
+        width: 100%;
+        text-align: center;
+        font-size: 0.5cqw;
+        color: #fa4
+    }
+    font-family: 'VastShadow';
 }
 
 #main-title-container {
