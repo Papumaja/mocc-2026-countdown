@@ -75,6 +75,13 @@
     100% {opacity: 0.0;}
 }
 
+@keyframes damage-fly {
+    0%   {transform: perspective(20cm) translate3d(0,0,0);
+          opacity: 1.0;}
+    100% {transform: perspective(20cm) translate3d(100px,-100px,300px);
+          opacity: 0.0;}
+}
+
 @keyframes coin-fall-effect {
     0%      {top:0%;}
     100%    {top:100%;}

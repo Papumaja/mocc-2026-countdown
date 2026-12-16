@@ -22,7 +22,7 @@ const MONEY_DIGITS = 19;
 const BET_DIGITS = 6;
 // Gameplay variables
 var gameState = {
-    money: 100,
+    money: 1200,
     bet: 10,
     committedBet: 0
 };
@@ -89,6 +89,29 @@ function addMoney(amount)
     let moneyFillSpan = document.getElementById("money-fill");
     moneySpan.textContent = moneyStr;
     moneyFillSpan.textContent = moneyFill;
+
+    // Damage numbers effect on winning or losing
+    if (amount != 0){
+        let damageEffect = document.createElement('div');
+        damageEffect.classList.add("money-damage-effect");
+        if (amount > 0) {
+            damageEffect.innerText = "+" + amount;
+            damageEffect.style.color = "#0de70d"
+        } else {
+            damageEffect.innerHTML = "" + amount;
+            damageEffect.style.color = "#db3c0c"
+        }
+        moneySpan.appendChild(damageEffect);
+        window.setTimeout(()=>{damageEffect.remove()}, 1000);
+    }
+
+    // Money color based on health
+    if (gameState.money <= 0)
+    {
+        moneySpan.style.backgroundColor = "#822"
+    } else {
+        moneySpan.style.backgroundColor = "#282"
+    }
 }
 
 function addBet(amount)
@@ -101,6 +124,8 @@ function addBet(amount)
     gameState.bet += scaleBet(amount, gameState.bet);
     if (gameState.bet < 0)
         gameState.bet = 0;
+    if (gameState.bet > gameState.money)
+        gameState.bet = gameState.money;
     let betStr = "" + gameState.bet;
     let betFill = "";
     while (betStr.length + betFill.length < BET_DIGITS)

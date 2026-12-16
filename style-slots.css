@@ -84,6 +84,15 @@
 #money {
     background-color: #282 !important;
 }
+.money-damage-effect {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-family: 'VastShadow';
+    text-shadow: -2px -2px #000;
+    animation: "damage-fly" 1s ease-out 1;
+}
+
 #bet {
     background-color: #ce5200 !important;
 }
